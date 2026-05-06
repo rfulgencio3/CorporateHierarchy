@@ -6,79 +6,32 @@ public class HierarchyAnalyzer : IHierarchyAnalyzer
 {
     public int GetMaxDepth(Department? root)
     {
-        if (root is null)
-        {
-            return 0;
-        }
-
-        return 1 + Math.Max(GetMaxDepth(root.Left), GetMaxDepth(root.Right));
+        // TODO: Aluno - implemente o caso base para hierarquia vazia.
+        // TODO: Aluno - calcule recursivamente a profundidade de Left e Right.
+        // TODO: Aluno - retorne 1 + a maior profundidade encontrada.
+        throw new NotImplementedException();
     }
 
     public int CountDepartments(Department? root)
     {
-        if (root is null)
-        {
-            return 0;
-        }
-
-        return 1 + CountDepartments(root.Left) + CountDepartments(root.Right);
+        // TODO: Aluno - implemente o caso base para hierarquia vazia.
+        // TODO: Aluno - conte o departamento atual.
+        // TODO: Aluno - some recursivamente os departamentos em Left e Right.
+        throw new NotImplementedException();
     }
 
     public string? FindDepartmentWithMostDirectReports(Department? root)
     {
-        if (root is null)
-        {
-            return null;
-        }
-
-        var bestDepartment = root;
-        var bestDirectReports = CountDirectReports(root);
-
-        Traverse(root);
-
-        return bestDepartment.Name;
-
-        void Traverse(Department department)
-        {
-            var directReports = CountDirectReports(department);
-
-            if (directReports > bestDirectReports)
-            {
-                bestDepartment = department;
-                bestDirectReports = directReports;
-            }
-
-            if (department.Left is not null)
-            {
-                Traverse(department.Left);
-            }
-
-            if (department.Right is not null)
-            {
-                Traverse(department.Right);
-            }
-        }
+        // TODO: Aluno - trate a hierarquia vazia.
+        // TODO: Aluno - percorra todos os departamentos da arvore.
+        // TODO: Aluno - compare quantos subordinados diretos cada departamento possui.
+        // TODO: Aluno - em caso de empate, mantenha o primeiro departamento encontrado.
+        throw new NotImplementedException();
     }
 
     private static int CountDirectReports(Department? department)
     {
-        if (department is null)
-        {
-            return 0;
-        }
-
-        var count = 0;
-
-        if (department.Left is not null)
-        {
-            count++;
-        }
-
-        if (department.Right is not null)
-        {
-            count++;
-        }
-
-        return count;
+        // TODO: Aluno - retorne quantos filhos diretos existem em Left e Right.
+        throw new NotImplementedException();
     }
 }
